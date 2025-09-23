@@ -19,6 +19,37 @@ function Home() {
   const [searchText, setSearchText] = useState("");
   const [searchedResults, setSearchedResults] = useState([]);
 
+  // 🔗 Charger les posts depuis le backend
+  useEffect(() => {
+    const fetchPosts = async () => {
+      try {
+        setLoading(true);
+        const response = await fetch("http://localhost:8080/api/v1/posts", {
+          method: "GET",
+          headers: {
+            "Content-Type": "application/json",
+          },
+        });
+
+        const result = await response.json();
+
+        if (response.ok) {
+          // ⚡ reverse() pour afficher les plus récents en premier
+          setAllPosts(result.data.reverse());
+        } else {
+          console.error("❌ Backend error:", result.error);
+        }
+      } catch (error) {
+        console.error("❌ Error fetching posts:", error);
+      } finally {
+        setLoading(false);
+      }
+    };
+
+    fetchPosts();
+  }, []);
+
+  // 🔍 Filtrage de recherche
   useEffect(() => {
     if (searchText) {
       const results = allPosts.filter((post) =>
@@ -38,7 +69,7 @@ function Home() {
         </h1>
         <p className="mt-2 text-[#666e75] text-[16px] max-w-[500px]">
           Browse through a collection of imaginative and visually stunning posts
-          generated with DALL-E AI
+          generated with AI
         </p>
       </div>
 
@@ -64,7 +95,7 @@ function Home() {
           <>
             {searchText && (
               <h2 className="font-medium text-[#666e75] text-xl mb-3">
-                Showing results for
+                Showing results for{" "}
                 <span className="text-[#222328]">{searchText}</span>:
               </h2>
             )}
