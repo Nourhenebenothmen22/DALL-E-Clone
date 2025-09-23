@@ -54,24 +54,41 @@ function CreatePost() {
   };
 
   const handleSubmit = async (e) => {
-    e.preventDefault();
-    
-    if (!form.prompt || !form.photo) {
-      alert('Please generate an image first');
-      return;
-    }
+  e.preventDefault();
 
-    try {
-      setLoading(true);
-      // Logique pour sauvegarder le post...
-      await new Promise(resolve => setTimeout(resolve, 1000)); // Simulation
+  if (!form.prompt || !form.photo) {
+    alert('Please generate an image first');
+    return;
+  }
+
+  try {
+    setLoading(true);
+
+    // 🔗 Appel backend (POST)
+    const response = await fetch('http://localhost:8080/api/v1/posts', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify(form), // { name, prompt, photo }
+    });
+
+    const data = await response.json();
+
+    if (response.ok) {
+      alert('✅ Post shared successfully!');
       navigate('/');
-    } catch (error) {
-      alert('Failed to share post with community');
-    } finally {
-      setLoading(false);
+    } else {
+      alert(`❌ Failed: ${data.error || 'Unknown error'}`);
     }
-  };
+  } catch (error) {
+    console.error("❌ Error sharing post:", error);
+    alert('Failed to share post with community');
+  } finally {
+    setLoading(false);
+  }
+};
+
 
   const handleChange = (e) => {
     setForm({ ...form, [e.target.name]: e.target.value });
