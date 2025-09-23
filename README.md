@@ -29,19 +29,21 @@ Une application web de génération d'images IA utilisant Pollinations.ai avec f
 - MongoDB Atlas (base de données)
 
 ## 📁 Structure du Projet
+
 ai-image-generator/
-├── frontend/ # Application React
-│ ├── src/
-│ │ ├── components/ # Composants réutilisables
-│ │ ├── pages/ # Pages de l'application
-│ │ ├── assets/ # Images et ressources
-│ │ └── utils/ # Fonctions utilitaires
-│ └── package.json
-├── backend/ # API Node.js
-│ ├── routes/ # Routes API
-│ ├── mongodb/ # Configuration DB
-│ └── package.json
+├── frontend/                  # Application React
+│   ├── src/
+│   │   ├── components/        # Composants réutilisables
+│   │   ├── pages/             # Pages de l'application
+│   │   ├── assets/            # Images et ressources
+│   │   └── utils/             # Fonctions utilitaires
+│   └── package.json
+├── backend/                   # API Node.js
+│   ├── routes/                # Routes API
+│   ├── mongodb/               # Configuration base de données
+│   └── package.json
 └── README.md
+
 
 
 ## ⚡ Installation et Démarrage
